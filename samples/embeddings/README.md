@@ -69,12 +69,7 @@ Please refer to the [root README](../../README.md#requirements) for common prere
 1. Clone this repo and navigate to the sample folder.
 1. Use a terminal window to navigate to the sample directory (e.g. `cd samples/embeddings/csharp-ooproc/Embeddings`)
 1. If using python, run `pip install -r requirements.txt` to install the correct library version.
-1. Set `OPENAI_EMBEDDINGS_FILE_PATH_ROOT` in `local.settings.json` to the
-   directory containing files that the function app can select. The included
-   settings use the embeddings sample directory. This setting applies only to
-   `FilePath` inputs. If the setting is not configured, `FilePath` inputs are
-   not restricted.
-1. Set `OPENAI_EMBEDDINGS_URL_ALLOWED_ORIGINS` to a comma-separated list of
+1. Set `OPENAI_EMBEDDINGS_URL_ALLOWED_ORIGINS` in `local.settings.json` to a comma-separated list of
    HTTPS origins that URL inputs can use. The included settings allow
    `https://raw.githubusercontent.com`.
 1. Run `func start` to build and run the sample function app
@@ -86,7 +81,7 @@ Please refer to the [root README](../../README.md#requirements) for common prere
 
         GenerateEmbeddings_Http_RequestAsync: [POST] http://localhost:7071/api/embeddings
 
-        GetEmbeddings_Http_FilePath: [POST] http://localhost:7071/api/embeddings-from-file
+        GetEmbeddings_Http_URL: [POST] http://localhost:7071/api/embeddings-from-url
     ```
 
 1. Use an HTTP client tool to send a `POST` request to the `GenerateEmbeddings_Http_RequestAsync` function. The following is an example request:
@@ -100,20 +95,19 @@ Please refer to the [root README](../../README.md#requirements) for common prere
     You should see some relevant log output in the terminal window where the app is running.
 
 1. Use an HTTP client tool to send a `POST` request to the
-   `GetEmbeddings_Http_FilePath` function. Supply a relative `fileName` under
-   the configured directory. The following is an example request:
+   `GetEmbeddings_Http_URL` function. Supply a `url` from an allowed origin.
+   The following is an example request:
 
     ```http
-    POST http://localhost:7071/api/embeddings-from-file
+    POST http://localhost:7071/api/embeddings-from-url
     Content-Type: application/json
 
-    {"fileName": "README.md"}
+    {"url": "https://raw.githubusercontent.com/Azure/azure-functions-openai-extension/main/README.md"}
     ```
 
     > **NOTE:** All the HTTP requests in this sample can also be found in the [demo.http](demo.http) file, which can be opened and run in most IDEs.
 
     You should see some relevant log output in the terminal window where the app is running.
 
-1. **Deploying to Azure:** add `OPENAI_EMBEDDINGS_FILE_PATH_ROOT` and
-   `OPENAI_EMBEDDINGS_URL_ALLOWED_ORIGINS` to the function app's application
-   settings. `local.settings.json` is not published.
+1. **Deploying to Azure:** add `OPENAI_EMBEDDINGS_URL_ALLOWED_ORIGINS` to the function app's
+   application settings. `local.settings.json` is not published.

@@ -11,15 +11,12 @@ public enum InputType
     /// <summary>
     /// The input data is raw text.
     /// </summary>
-    RawText,
+    RawText = 0,
 
-    /// <summary>
-    /// The input data is a file path that contains the text.
-    /// </summary>
-    FilePath,
+    // Value 1 was FilePath; keep Url at 2 for compatibility.
 
     /// <summary>
     /// The input data is a Url.
     /// </summary>
-    Url
+    Url = 2
 }

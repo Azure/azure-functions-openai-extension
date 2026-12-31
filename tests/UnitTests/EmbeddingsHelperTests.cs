@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using Microsoft.Azure.WebJobs.Extensions.OpenAI.Embeddings;
+using Microsoft.Extensions.Logging.Abstractions;
 using System.Net;
 using Xunit;
 
@@ -10,90 +11,17 @@ namespace Microsoft.Azure.WebJobs.Extensions.OpenAI.Tests.Embeddings;
 public class EmbeddingsHelperTests
 {
     [Fact]
-    public void ResolveFilePath_WithoutConfiguredRoot_PreservesInput()
+    public async Task GenerateEmbeddingsAsync_RemovedFilePathInputType_ThrowsNotSupported()
     {
-        string input = Path.GetFullPath("document.txt");
+        // Value 1 was the removed FilePath input type.
+        EmbeddingsAttribute attribute = new("document.txt", (InputType)1);
 
-        string result = EmbeddingsHelper.ResolveFilePath(input, allowedRoot: null);
-
-        Assert.Equal(input, result);
-    }
-
-    [Fact]
-    public void ResolveFilePath_WithConfiguredRoot_ResolvesRelativePath()
-    {
-        string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
-
-        string result = EmbeddingsHelper.ResolveFilePath(
-            Path.Combine("documents", "document.txt"),
-            root);
-
-        Assert.Equal(
-            Path.GetFullPath(Path.Combine(root, "documents", "document.txt")),
-            result);
-    }
-
-    [Fact]
-    public void ResolveFilePath_WithConfiguredRoot_RejectsTraversal()
-    {
-        string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
-
-        ArgumentException exception = Assert.Throws<ArgumentException>(
-            () => EmbeddingsHelper.ResolveFilePath(
-                Path.Combine("..", "document.txt"),
-                root));
-
-        Assert.Contains(EmbeddingsHelper.FilePathRootSettingName, exception.Message);
-    }
-
-    [Fact]
-    public void ResolveFilePath_WithConfiguredRoot_RejectsRootedPath()
-    {
-        string root = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
-        string input = Path.GetFullPath("document.txt");
-
-        ArgumentException exception = Assert.Throws<ArgumentException>(
-            () => EmbeddingsHelper.ResolveFilePath(input, root));
-
-        Assert.Contains(EmbeddingsHelper.FilePathRootSettingName, exception.Message);
-    }
-
-    [Fact]
-    public void ResolveFilePath_WithConfiguredRoot_RejectsLinkedRoot()
-    {
-        string testDirectory = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString());
-        string targetDirectory = Path.Combine(testDirectory, "target");
-        string linkedRoot = Path.Combine(testDirectory, "root");
-        Directory.CreateDirectory(targetDirectory);
-
-        try
-        {
-            try
-            {
-                Directory.CreateSymbolicLink(linkedRoot, targetDirectory);
-            }
-            catch (Exception creationException) when (
-                creationException is PlatformNotSupportedException or
-                UnauthorizedAccessException or
-                IOException)
-            {
-                return;
-            }
-
-            ArgumentException exception = Assert.Throws<ArgumentException>(
-                () => EmbeddingsHelper.ResolveFilePath("document.txt", linkedRoot));
-
-            Assert.Contains(EmbeddingsHelper.FilePathRootSettingName, exception.Message);
-        }
-        finally
-        {
-            if (Directory.Exists(linkedRoot))
-            {
-                Directory.Delete(linkedRoot);
-            }
-
-            Directory.Delete(testDirectory, recursive: true);
-        }
+        await Assert.ThrowsAsync<NotSupportedException>(
+            () => EmbeddingsHelper.GenerateEmbeddingsAsync(
+                attribute,
+                null!,
+                NullLogger.Instance,
+                TestContext.Current.CancellationToken));
     }
 
     [Fact]

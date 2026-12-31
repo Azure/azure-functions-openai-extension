@@ -114,22 +114,6 @@ public class EmbeddingsTests
     }
 
     [Fact]
-    public async Task GetEmbeddings_InvalidFilePath_ReturnsBadRequest()
-    {
-        // Arrange
-        var request = new { fileName = "../README.md" };
-
-        // Act
-        using HttpResponseMessage response = await this.client.PostAsJsonAsync(
-            requestUri: $"{this.baseAddress}/api/embeddings-from-file",
-            request,
-            cancellationToken: this.cts.Token);
-
-        // Assert
-        Assert.Equal(HttpStatusCode.InternalServerError, response.StatusCode);
-    }
-
-    [Fact]
     public async Task GetEmbeddings_InvalidUrl_ReturnsBadRequest()
     {
         // Arrange

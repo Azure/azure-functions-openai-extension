@@ -27,34 +27,6 @@ app.http('generateEmbeddings', {
     }
 });
 
-const embeddingsFilePathInput = input.generic({
-    input: '{fileName}',
-    inputType: 'FilePath',
-    type: 'embeddings',
-    maxChunkLength: 512,
-    embeddingsModel: '%EMBEDDING_MODEL_DEPLOYMENT_NAME%',
-    aiConnectionName: 'AzureOpenAI',
-})
-
-app.http('getEmbeddingsFilePath', {
-    methods: ['POST'],
-    route: 'embeddings-from-file',
-    authLevel: 'function',
-    extraInputs: [embeddingsFilePathInput],
-    handler: async (request, context) => {
-        let requestBody = await request.json();
-        let response = context.extraInputs.get(embeddingsFilePathInput);
-
-        context.log(
-            `Received ${response.count} embedding(s) for input file ${requestBody.fileName}.`
-        );
-        
-        // TODO: Store the embeddings into a database or other storage.
-
-        return {status: 202}
-    }
-});
-
 const embeddingsUrlInput = input.generic({
     input: '{url}',
     inputType: 'Url',

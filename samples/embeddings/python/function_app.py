@@ -28,30 +28,6 @@ def generate_embeddings_http_request(
     return func.HttpResponse(status_code=200)
 
 
-@app.function_name("GetEmbeddingsHttpFilePath")
-@app.route(route="embeddings-from-file", methods=["POST"])
-@app.embeddings_input(
-    arg_name="embeddings",
-    input="{fileName}",
-    input_type="filePath",
-    max_chunk_length=512,
-    embeddings_model="%EMBEDDING_MODEL_DEPLOYMENT_NAME%",
-    ai_connection_name="AzureOpenAI",
-)
-def generate_embeddings_http_file_path(
-    req: func.HttpRequest, embeddings: str
-) -> func.HttpResponse:
-    user_message = req.get_json()
-    embeddings_json = json.loads(embeddings)
-    embeddings_request = {"file_name": user_message.get("fileName")}
-    logging.info(
-        f'Received {embeddings_json.get("count")} embedding(s) for input file '
-        f'{embeddings_request.get("file_name")}.'
-    )
-    # TODO: Store the embeddings into a database or other storage.
-    return func.HttpResponse(status_code=200)
-
-
 @app.function_name("GetEmbeddingsHttpUrl")
 @app.route(route="embeddings-from-url", methods=["POST"])
 @app.embeddings_input(

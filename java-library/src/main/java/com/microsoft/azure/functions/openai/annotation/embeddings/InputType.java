@@ -19,11 +19,6 @@ public enum InputType {
     RawText,
 
     /**
-     * The input data is a file path that contains the text.
-     */
-    FilePath,
-
-    /**
      * The input data is a URL.
      */
     Url

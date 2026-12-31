@@ -12,6 +12,12 @@ The following packages maintain separate changelogs:
 - [Azure Cosmos DB for MongoDB](./src/WebJobs.Extensions.OpenAI.CosmosDBSearch/CHANGELOG.md)
 - [Azure Data Explorer (Kusto)](./src/WebJobs.Extensions.OpenAI.Kusto/CHANGELOG.md) (starting with v0.13.0)
 
+## v0.23.0 - Unreleased
+
+### Breaking
+
+- Removed the `FilePath` embeddings input type and the `OPENAI_EMBEDDINGS_FILE_PATH_ROOT` setting. Use `RawText` or `Url` inputs instead. Functions that still specify `FilePath` fail to load with a binding error, and C# in-process code that references `InputType.FilePath` no longer compiles.
+
 ## v0.22.2 - 2026/11/24
 
 ### Deprecated

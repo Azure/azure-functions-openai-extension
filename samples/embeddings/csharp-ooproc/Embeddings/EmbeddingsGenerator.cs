@@ -27,9 +27,6 @@ public class EmbeddingsGenerator
         [JsonPropertyName("rawText")]
         public string? RawText { get; set; }
 
-        [JsonPropertyName("fileName")]
-        public string? FileName { get; set; }
-
         [JsonPropertyName("url")]
         public string? Url { get; set; }
     }
@@ -58,28 +55,7 @@ public class EmbeddingsGenerator
 
     /// <summary>
     /// Example showing how to use the <see cref="EmbeddingsAttribute"/> input binding to generate embeddings
-    /// for text contained in a file on the file system.
-    /// </summary>
-    [Function(nameof(GetEmbeddings_Http_FilePath))]
-    public async Task GetEmbeddings_Http_FilePath(
-        [HttpTrigger(AuthorizationLevel.Function, "post", Route = "embeddings-from-file")] HttpRequestData req,
-        [EmbeddingsInput("{fileName}", InputType.FilePath, MaxChunkLength = 512, EmbeddingsModel = "%EMBEDDING_MODEL_DEPLOYMENT_NAME%", AIConnectionName = "AzureOpenAI")] EmbeddingsContext embeddings)
-    {
-        using StreamReader reader = new(req.Body);
-        string request = await reader.ReadToEndAsync();
-
-        EmbeddingsRequest? requestBody = JsonSerializer.Deserialize<EmbeddingsRequest>(request);
-        this.logger.LogInformation(
-            "Received {count} embedding(s) for input file '{path}'.",
-            embeddings.Count,
-            requestBody?.FileName);
-
-        // TODO: Store the embeddings into a database or other storage.
-    }
-
-    /// <summary>
-    /// Example showing how to use the <see cref="EmbeddingsAttribute"/> input binding to generate embeddings
-    /// for text contained in a file on the file system.
+    /// for text retrieved from a URL.
     /// </summary>
     [Function(nameof(GetEmbeddings_Http_URL))]
     public async Task GetEmbeddings_Http_URL(

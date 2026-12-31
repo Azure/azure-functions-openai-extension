@@ -1,11 +1,11 @@
 variables:
   - name: WebJobsVersion
-    value: '0.22.2-alpha'
+    value: '0.23.0-alpha'
   - name: KustoVersion
-    value: '0.17.2-alpha'
+    value: '0.18.0-alpha'
   - name: AzureAISearchVersion
-    value: '0.6.3-alpha'
+    value: '0.7.0-alpha'
   - name: CosmosDBSearchVersion
-    value: '0.5.3-alpha'
+    value: '0.6.0-alpha'
   - name: CosmosDBNoSQLSearchVersion
-    value: '0.2.2-alpha'
+    value: '0.3.0-alpha'

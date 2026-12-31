@@ -64,12 +64,12 @@ See the [assistant trigger documentation](https://learn.microsoft.com/azure/azur
 
 See the [binding documentation](https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai-embeddings-input) and [samples](./samples/embeddings/).
 
-### Restricting FilePath and Url inputs
+### Restricting Url inputs
 
 > [!IMPORTANT]
-> Configure [file and URL input restrictions](https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai-embeddings-input#restrict-file-and-url-inputs) in the deployed function app when inputs are caller-supplied. Without restrictions, the binding can read any file the app can access or fetch any HTTPS URL. `local.settings.json` applies only to local development.
+> Configure [URL input restrictions](https://learn.microsoft.com/azure/azure-functions/functions-bindings-openai-embeddings-input#restrict-file-and-url-inputs) in the deployed function app when inputs are caller-supplied. Without restrictions, the binding can fetch any HTTPS URL. `local.settings.json` applies only to local development.
 
-The settings are read once per host process. When the URL allowlist is configured, URLs with user information are rejected and downloads are limited to 10 MB and 30 seconds.
+The setting is read once per host process. When the URL allowlist is configured, URLs with user information are rejected and downloads are limited to 10 MB and 30 seconds.
 
 ### Semantic Search
 
